@@ -1,0 +1,44 @@
+# LightRAG configuration
+
+llm:
+  model: gpt-4o
+  temperature: 0.0
+
+embedding:
+  model: text-embedding-3-large
+
+chunking:
+  chunk_size: 512
+  chunk_overlap: 20
+
+extraction:
+  max_paths_per_chunk: 10
+  num_workers: 4
+
+deduplication:
+  enabled: true
+  similarity_threshold: 0.88
+  prefix_min_similarity: 0.5   # prefix merge also requires min embedding similarity
+
+merge:
+  enabled: true
+  num_workers: 4
+
+keyword:
+  enabled: true
+  num_workers: 4
+
+query:
+  default_mode: mix            # naive | local | global | hybrid | mix
+  entity_top_k: 10
+  relation_top_k: 10
+  chunk_top_k: 5
+  mix_chunk_multiplier: 2
+  max_context_tokens: 8000
+  entity_similarity_threshold: 0.3
+  response_type: "Multiple Paragraphs"
+
+paths:
+  data_dir: data
+  output_dir: output
+  logs_dir: logs
